@@ -1,0 +1,28 @@
+[package]
+name = "glimpsee"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A fast, lightweight Windows viewer for PDFs, images, text and any other file"
+license = "MIT"
+repository = "https://github.com/bichanpoudel/glimpsee"
+readme = "README.md"
+keywords = ["viewer", "pdf", "image", "egui", "windows"]
+categories = ["visualization"]
+publish = false
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff", "ico"] }
+memmap2 = "0.9.12"
+pdfium-render = "0.9.8"
+resvg = "0.51.0"
+rfd = "0.18.0"
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
