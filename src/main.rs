@@ -1,11 +1,21 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod register;
 mod ui;
 
 use eframe::egui;
 
 fn main() -> eframe::Result {
-    let path = std::env::args_os().nth(1).map(std::path::PathBuf::from);
+    let argument = std::env::args_os().nth(1);
+    let setup = match argument.as_ref().and_then(|a| a.to_str()) {
+        Some("--register") => Some(register::add()),
+        Some("--unregister") => Some(register::remove()),
+        _ => None,
+    };
+    if let Some(result) = setup {
+        std::process::exit(result.is_err().into());
+    }
+    let path = argument.map(std::path::PathBuf::from);
     let icon =
         eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png")).unwrap_or_default();
     let options = eframe::NativeOptions {

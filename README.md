@@ -18,6 +18,19 @@ a `.sha256` file. To check your download, compare it with the output of:
 Get-FileHash glimpsee-<version>-windows-x64.zip
 ```
 
+## Open files from your file manager
+
+Start Glimpsee without a file and press **Add to right-click menu**. Glimpsee then appears under
+**Open with**, and as **Open with Glimpsee** in the right-click menu (on Windows 11, under **Show
+more options**). This works in File Explorer and in other file managers that use the Windows app
+list, such as [filEx](https://github.com/bichanpoudel/filEx). It is set for your user only and
+needs no administrator rights.
+
+To open files with a double click, press **Choose default apps** and pick Glimpsee for the types you
+want. If you move the folder, add it again. Remove it from the menu before you delete the folder.
+
+`glimpsee.exe --register` and `glimpsee.exe --unregister` do the same from a script.
+
 ## Supported files
 
 | Type | Formats |

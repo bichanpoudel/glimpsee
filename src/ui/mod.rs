@@ -7,6 +7,7 @@ mod tests;
 mod text;
 mod theme;
 
+use crate::register;
 use eframe::egui::{
     self, Align, Button, CentralPanel, Context, Frame, Key, Layout, Margin, Modifiers, Panel,
     RichText, ScrollArea, TextEdit, Theme, Ui, ViewportCommand, vec2,
@@ -89,6 +90,9 @@ pub struct App {
     /// A password was already tried on this file.
     retried: bool,
     loading_since: f64,
+    /// Whether file managers offer this copy of Glimpsee.
+    registered: bool,
+    setup_error: Option<String>,
 }
 
 fn load(
@@ -154,6 +158,8 @@ impl App {
             searched: String::new(),
             retried: false,
             loading_since: 0.0,
+            registered: register::is_added(),
+            setup_error: None,
         }
     }
 
@@ -575,6 +581,29 @@ impl App {
                     |ui| {
                         if ui.button("Open a file").clicked() {
                             cmds.push(Cmd::Open);
+                        }
+                        ui.add_space(28.0);
+                        let mut result = Ok(());
+                        if self.registered {
+                            ui.weak("Glimpsee is in the right-click menu of your file manager.");
+                            if ui.button("Choose default apps").clicked() {
+                                result = register::choose_defaults();
+                            }
+                            if ui.button("Remove from right-click menu").clicked() {
+                                result = register::remove();
+                            }
+                        } else {
+                            ui.weak("Open files from your file manager:");
+                            if ui.button("Add to right-click menu").clicked() {
+                                result = register::add();
+                            }
+                        }
+                        if ui.ctx().input(|i| i.pointer.any_click()) || result.is_err() {
+                            self.registered = register::is_added();
+                            self.setup_error = result.err().map(|e| e.to_string());
+                        }
+                        if let Some(e) = &self.setup_error {
+                            ui.label(format!("That did not work: {e}"));
                         }
                     },
                 );

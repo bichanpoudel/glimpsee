@@ -21,6 +21,7 @@ release zip, and in `pdfium/licenses/` after running `scripts/fetch-pdfium.ps1`.
 | pdfium-render | PDFium bindings | MIT or Apache-2.0 |
 | resvg | SVG rendering | Apache-2.0 or MIT |
 | rfd | file dialogs | MIT |
+| windows-sys | "Open with" registration | MIT OR Apache-2.0 |
 
 These bring in further crates; `Cargo.lock` has the exact versions. `RUST_LICENSES.txt` in the
 release zip lists every crate built into the program, with the licence files it ships.
